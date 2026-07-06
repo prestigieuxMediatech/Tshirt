@@ -1,0 +1,131 @@
+/* ========================================================
+   CUSTOMIZATION SECTION MAIN LAYOUT
+   ======================================================== */
+.customization-section {
+  padding: 100px 0;
+  background-color: #0a0a0c;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px auto;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-brand-primary);
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+
+.section-description {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+}
+
+/* ========================================================
+   GRID SYSTEM FOR CARDS
+   ======================================================== */
+.techniques-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.tech-card {
+  background: #131316;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: box-shadow 0.3s ease;
+}
+
+.tech-card:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ========================================================
+   IMAGE WORKSPACE (Edge-To-Edge Flawless Corner Fit Fix)
+   ======================================================== */
+.tech-image-wrapper {
+  position: relative;
+  width: 100%;
+  /* Height 280px se vertical graphics bina kate bilkul clear dikhenge */
+  height: 280px; 
+  background: #131316; 
+  /* Padding 0 karne se image side ke corners se 100% chipak ke fit baithegi */
+  padding: 0 !important; 
+  margin: 0;
+  /* Card ke rounded corners ko smooth lock karne ke liye brackets */
+  border-top-left-radius: 11px;
+  border-top-right-radius: 11px;
+  overflow: hidden;
+  display: block;
+}
+
+.tech-optimized-img {
+  /* Cover rule se sides ka khali space poora fill ho jata hai */
+  object-fit: cover !important;
+  object-position: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Premium premium smooth zoom effect on card hover */
+.tech-card:hover .tech-optimized-img {
+  transform: scale(1.05);
+}
+
+/* ========================================================
+   CARD TEXT CONTENT DETAILS
+   ======================================================== */
+.tech-card-content {
+  padding: 24px;
+}
+
+.tech-card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.tech-card-description {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.5;
+}
+
+/* ========================================================
+   RESPONSIVE BREAKPOINTS (Tablets & Mobiles)
+   ======================================================== */
+@media (max-width: 1200px) {
+  .techniques-grid { 
+    grid-template-columns: repeat(2, 1fr); 
+  }
+}
+
+@media (max-width: 600px) {
+  .techniques-grid { 
+    grid-template-columns: 1fr; 
+  }
+  .tech-image-wrapper { 
+    height: 240px; /* Mobile par clean aspect ratio maintain karne ke liye */
+  }
+}

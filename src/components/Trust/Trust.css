@@ -1,0 +1,180 @@
+.trust-section {
+  padding: 140px 0;
+  background-color: #0a0a0c; /* Matches your premium deep dark website theme node perfectly */
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.03); /* Soft blend separating lines */
+}
+
+.trust-container-wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* ========================================================
+   DARK SECTION HEADER CONFIGURATIONS
+   ======================================================== */
+.trust-global-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 85px auto;
+}
+
+.trust-tag-center {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--color-brand-primary, #f2a900); /* Premium Golden Accent Brand Glow */
+  margin-bottom: 16px;
+}
+
+.trust-title-center {
+  font-family: var(--font-display, sans-serif);
+  font-size: 2.85rem;
+  font-weight: 800;
+  color: #ffffff; /* Brilliant white display header tracking */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+.trust-desc-center {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.55); /* Elegant desaturated readable subtitle tracking */
+  line-height: 1.65;
+}
+
+/* ========================================================
+   MATTE-BLACK PREMIUM INTEGRATED CARD GRID
+   ======================================================== */
+.trust-master-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Luxury Matte Card Node Control */
+.trust-card-node {
+  background: #111115; /* Seamless high-end internal dark cell tone */
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  padding: 42px 32px;
+  box-sizing: border-box;
+  text-align: left;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Premium Gold border touch on hover mechanics */
+.trust-card-node:hover {
+  border-color: rgba(242, 169, 0, 0.3);
+}
+
+.trust-icon-wrapper {
+  font-size: 2.1rem;
+  color: var(--color-brand-primary, #f2a900);
+  margin-bottom: 24px;
+  display: inline-flex;
+  aria-hidden: true;
+}
+
+.trust-card-stat {
+  font-family: var(--font-display, sans-serif);
+  font-size: 3.25rem;
+  font-weight: 800;
+  color: #ffffff; /* Sharp crisp statistics display numbers */
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin: 0 0 12px 0;
+}
+
+.trust-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+  margin: 0 0 12px 0;
+  letter-spacing: -0.01em;
+}
+
+.trust-card-desc {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.45); /* Muted slate paragraphs */
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ========================================================
+   MULTI-DEVICE DYNAMIC ACCURATE BREAKPOINTS TRACKS
+   ======================================================== */
+
+@media (max-width: 1200px) {
+  .trust-master-grid {
+    gap: 20px;
+  }
+  .trust-card-stat {
+    font-size: 2.85rem;
+  }
+}
+
+/* iPad Pro Models Tracking */
+@media (max-width: 1024px) {
+  .trust-section {
+    padding: 110px 0;
+  }
+  .trust-master-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2x2 symmetry matrix block */
+    gap: 24px;
+  }
+}
+
+/* iPad Air Resolutions */
+@media (max-width: 820px) {
+  .trust-title-center {
+    font-size: 2.35rem;
+  }
+  .trust-card-node {
+    padding: 38px 26px;
+  }
+}
+
+/* iPad Mini Strict Grid Retention Block */
+@media (max-width: 768px) {
+  .trust-master-grid {
+    grid-template-columns: repeat(2, 1fr); /* Perfectly scales inside compact table frames */
+    gap: 20px;
+  }
+  .trust-global-header {
+    margin-bottom: 60px;
+  }
+}
+
+/* Mobile Devices Structural Auto Stack Wrap */
+@media (max-width: 480px) {
+  .trust-section {
+    padding: 85px 0;
+  }
+  .trust-global-header {
+    margin-bottom: 44px;
+  }
+  .trust-title-center {
+    font-size: 1.95rem;
+  }
+  .trust-desc-center {
+    font-size: 1rem;
+  }
+  .trust-master-grid {
+    grid-template-columns: 1fr; /* Pure stack order processing */
+    gap: 20px;
+  }
+  .trust-card-node {
+    padding: 36px 24px;
+    text-align: center; /* Elegant balance center loops for smartphone visual centers */
+  }
+}

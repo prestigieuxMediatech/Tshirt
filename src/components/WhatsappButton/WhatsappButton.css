@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Sticky WhatsApp Floating Button (With Enhanced Glow)
+   ========================================================================== */
+.whatsapp-sticky-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  text-decoration: none;
+  z-index: 9999; /* Pure page par sabse upar rahega */
+  
+  /* Button ke baahar ka neon glow */
+  box-shadow: 0 0 20px rgba(37, 211, 102, 0.6), 
+              0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   WhatsApp Icon Ke Liye Khas Green Glow Effect
+   ========================================================================== */
+.whatsapp-icon {
+  color: #ffffff;
+  /* Is line se white icon ke piche se tez green roshni (glow) niklegi */
+  filter: drop-shadow(0 0 8px #25d366) drop-shadow(0 0 15px rgba(37, 211, 102, 0.8));
+  animation: whatsappIconShake 4s infinite ease-in-out;
+  transition: filter 0.3s ease;
+}
+
+/* Hover karne par icon ka glow aur zyada badh jayega */
+.whatsapp-sticky-btn:hover .whatsapp-icon {
+  filter: drop-shadow(0 0 12px #25d366) drop-shadow(0 0 25px #25d366);
+}
+
+/* ==========================================================================
+   Step-by-Step Multi-Layered Round Circles (Ripple Effect)
+   ========================================================================== */
+/* Circle 1: Pehla ripple layer */
+.whatsapp-sticky-btn::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  border: 2px solid #25d366;
+  opacity: 0;
+  animation: whatsappRippleOne 2.5s infinite linear;
+  box-shadow: 0 0 10px rgba(37, 211, 102, 0.5);
+}
+
+/* Circle 2: Doosra ripple layer (Delayed for step-by-step transition) */
+.whatsapp-sticky-btn::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  border: 2px solid #128c7e;
+  opacity: 0;
+  animation: whatsappRippleTwo 2.5s infinite linear;
+  animation-delay: 1.25s; /* Isse circles aage peeche chalenge */
+  box-shadow: 0 0 10px rgba(18, 140, 126, 0.4);
+}
+
+/* Hover States for Main Button */
+.whatsapp-sticky-btn:hover {
+  transform: translateY(-5px) scale(1.08);
+  box-shadow: 0 0 30px rgba(37, 211, 102, 1), 
+              0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   Elegant Micro Tooltip
+   ========================================================================== */
+.whatsapp-tooltip {
+  position: absolute;
+  right: 75px;
+  background-color: #1e1e24;
+  color: #ffffff;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.whatsapp-sticky-btn:hover .whatsapp-tooltip {
+  opacity: 1;
+  visibility: visible;
+  right: 70px;
+}
+
+/* ==========================================================================
+   Animations Keyframes
+   ========================================================================== */
+@keyframes whatsappRippleOne {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes whatsappRippleTwo {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes whatsappIconShake {
+  0%, 90%, 100% { transform: rotate(0deg); }
+  92% { transform: rotate(-10deg); }
+  94% { transform: rotate(12deg); }
+  96% { transform: rotate(-10deg); }
+  98% { transform: rotate(12deg); }
+}
+
+/* ==========================================================================
+   Responsive Handling for Mobile Devices
+   ========================================================================== */
+@media (max-width: 768px) {
+  .whatsapp-sticky-btn {
+    bottom: 20px;
+    right: 20px;
+    width: 52px;
+    height: 52px;
+    font-size: 28px;
+  }
+  .whatsapp-tooltip {
+    display: none !important;
+  }
+}
